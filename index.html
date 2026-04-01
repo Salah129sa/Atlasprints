@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Atlas Print & Design — Impression & Créativité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&family=Barlow+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #F4700A;
+  --orange2: #FF9940;
+  --black: #0D0D0D;
+  --black2: #161616;
+  --black3: #1F1F1F;
+  --white: #FFFFFF;
+  --cream: #F5F0EA;
+  --muted: #888;
+  --border: rgba(255,255,255,0.08);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Barlow',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+.cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--orange);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,width .3s,height .3s,opacity .3s;
+  mix-blend-mode:normal;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(244,112,10,0.5);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .25s ease,width .3s,height .3s;
+}
+body:hover .cursor{opacity:1;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:70px;
+  background:rgba(13,13,13,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo{
+  display:flex;align-items:center;gap:0.7rem;
+  text-decoration:none;
+}
+.logo-icon{
+  width:38px;height:38px;
+  background:var(--orange);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;color:white;
+  letter-spacing:0.02em;
+}
+.logo-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:0.08em;
+  color:var(--white);line-height:1;
+}
+.logo-text span{color:var(--orange);}
+.logo-sub{font-family:'Barlow',sans-serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:block;}
+
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.9rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--orange);}
+
+.nav-cta{
+  background:var(--orange);
+  color:var(--white)!important;
+  padding:0.5rem 1.4rem;border-radius:3px;
+  font-family:'Barlow Condensed',sans-serif!important;
+  font-size:0.85rem!important;font-weight:700!important;
+  letter-spacing:0.12em!important;
+  transition:background .2s,transform .15s!important;
+}
+.nav-cta:hover{background:var(--orange2)!important;transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  padding-top:70px;
+  display:grid;
+  grid-template-rows:1fr;
+  position:relative;
+  overflow:hidden;
+}
+
+/* animated grain */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:0.5;
+  animation:grainAnim 0.5s steps(2) infinite;
+}
+@keyframes grainAnim{
+  0%{transform:translate(0,0);}
+  25%{transform:translate(-2px,2px);}
+  50%{transform:translate(2px,-2px);}
+  75%{transform:translate(-1px,1px);}
+  100%{transform:translate(0,0);}
+}
+
+/* big BG text */
+.hero-bg-text{
+  position:absolute;bottom:-2%;left:-2%;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(12rem,22vw,22rem);
+  line-height:0.85;
+  color:rgba(255,255,255,0.025);
+  letter-spacing:-0.02em;
+  pointer-events:none;z-index:0;
+  white-space:nowrap;
+}
+
+/* orange glow blob */
+.glow{
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(244,112,10,0.18) 0%, transparent 70%);
+  top:-100px;right:-100px;
+  pointer-events:none;z-index:0;
+  animation:glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.15);opacity:0.7;}
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5% 6%;
+  max-width:1400px;margin:0 auto;width:100%;
+}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:1.5rem;
+  animation:fadeUp 0.7s ease both;
+}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--orange);}
+
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,13vw,13rem);
+  line-height:0.9;
+  letter-spacing:-0.01em;
+  color:var(--white);
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero-h1 .o-stroke{
+  -webkit-text-stroke:2px var(--orange);
+  color:transparent;
+}
+.hero-h1 .o-fill{color:var(--orange);}
+
+.hero-row{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-top:2.5rem;gap:2rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.25s ease both;
+}
+
+.hero-desc{
+  font-size:1rem;font-weight:300;
+  color:rgba(255,255,255,0.5);
+  line-height:1.7;max-width:400px;
+  border-left:2px solid var(--orange);
+  padding-left:1.2rem;
+}
+
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+
+.btn-fill{
+  background:var(--orange);color:var(--white);
+  padding:0.9rem 2.2rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.9rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  border:none;border-radius:3px;cursor:none;text-decoration:none;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 0 30px rgba(244,112,10,0.4);
+  display:inline-flex;align-items:center;gap:0.7rem;
+}
+.btn-fill:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 0 50px rgba(244,112,10,0.6);}
+
+.btn-outline{
+  background:transparent;color:var(--white);
+  padding:0.9rem 2.2rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.9rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.2);border-radius:3px;
+  cursor:none;text-decoration:none;
+  transition:border-color .2s,color .2s;
+  display:inline-flex;align-items:center;gap:0.7rem;
+}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+
+/* scrolling ticker */
+.ticker-wrap{
+  position:relative;z-index:2;
+  background:var(--orange);
+  padding:0.7rem 0;overflow:hidden;
+  margin-top:auto;
+}
+.ticker{
+  display:flex;gap:0;
+  animation:ticker 20s linear infinite;
+  width:max-content;
+}
+.ticker-item{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:0.15em;color:var(--white);
+  padding:0 2rem;white-space:nowrap;
+  opacity:0.9;
+}
+.ticker-dot{color:rgba(255,255,255,0.4);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}};
+
+/* ── SERVICES ── */
+#services{padding:7rem 6%;background:var(--black);}
+
+.s-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:end;margin-bottom:4rem;
+}
+
+.s-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:8rem;line-height:1;
+  color:rgba(255,255,255,0.04);
+  letter-spacing:-0.05em;
+  position:absolute;top:-1.5rem;left:-1rem;
+  pointer-events:none;
+}
+
+.section-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.section-label::before{content:'';width:30px;height:1px;background:var(--orange);}
+
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,5vw,5rem);
+  line-height:0.92;letter-spacing:0.02em;
+  color:var(--white);
+}
+
+.s-desc{
+  font-size:1rem;font-weight:300;color:rgba(255,255,255,0.4);
+  line-height:1.7;max-width:380px;align-self:end;
+}
+
+/* services grid — asymmetric */
+.services-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:1px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:4px;overflow:hidden;
+}
+
+.srv-card{
+  background:var(--black2);
+  padding:2.5rem 2rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+  cursor:none;
+}
+.srv-card:hover{background:var(--black3);}
+.srv-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:2px;
+  background:var(--orange);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s ease;
+}
+.srv-card:hover::after{transform:scaleX(1);}
+
+.srv-card.featured{
+  grid-column:1;grid-row:1/3;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:420px;
+  background:linear-gradient(160deg,#1a1a1a 0%,#0f0f0f 100%);
+}
+
+.srv-big-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:6rem;color:rgba(255,255,255,0.05);
+  line-height:1;position:absolute;top:1rem;right:1rem;
+  pointer-events:none;
+}
+
+.srv-icon{
+  width:50px;height:50px;
+  border:1px solid rgba(244,112,10,0.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1.5rem;
+  transition:background .3s,border-color .3s;
+}
+.srv-card:hover .srv-icon{background:var(--orange);border-color:var(--orange);}
+
+.srv-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.6rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.6rem;
+}
+.srv-featured-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3rem;letter-spacing:0.04em;
+  color:var(--white);margin-bottom:0.8rem;line-height:1;
+}
+
+.srv-desc{
+  font-size:0.85rem;font-weight:300;
+  color:rgba(255,255,255,0.4);line-height:1.6;
+}
+
+.srv-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem;}
+.srv-tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--orange);
+  border:1px solid rgba(244,112,10,0.3);
+  padding:0.2rem 0.7rem;border-radius:2px;
+}
+
+/* ── CEO SECTION ── */
+#ceo{
+  padding:7rem 6%;
+  background:var(--black2);
+  position:relative;overflow:hidden;
+}
+
+.ceo-bg{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(8rem,20vw,20rem);
+  color:rgba(255,255,255,0.02);
+  bottom:-2rem;right:-2rem;
+  letter-spacing:-0.05em;
+  pointer-events:none;line-height:1;
+  white-space:nowrap;
+}
+
+.ceo-inner{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:6rem;align-items:center;position:relative;z-index:1;
+}
+
+/* CEO photo card */
+.ceo-photo-wrap{position:relative;}
+
+.ceo-photo{
+  width:100%;
+  aspect-ratio:3/4;
+  max-width:420px;
+  background:linear-gradient(135deg,#1a1a1a,#111);
+  border-radius:4px;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.07);
+}
+
+/* abstract person silhouette */
+.ceo-avatar{
+  position:absolute;inset:0;
+  display:flex;align-items:flex-end;justify-content:center;
+  overflow:hidden;
+}
+.ceo-avatar svg{width:75%;height:auto;margin-bottom:-5px;}
+
+.ceo-photo-badge{
+  position:absolute;
+  bottom:-1rem;right:-1rem;
+  background:var(--orange);
+  padding:1.2rem 1.5rem;
+  border-radius:4px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:0.85rem;letter-spacing:0.1em;
+  color:white;text-align:center;line-height:1.3;
+}
+
+.ceo-orange-line{
+  position:absolute;top:0;left:-12px;
+  width:4px;height:60%;
+  background:var(--orange);
+  border-radius:2px;
+}
+
+/* CEO text */
+.ceo-quote-mark{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:6rem;line-height:0.7;
+  color:var(--orange);opacity:0.4;
+  display:block;margin-bottom:0.5rem;
+}
+
+.ceo-quote{
+  font-family:'Barlow',sans-serif;
+  font-size:clamp(1.1rem,2vw,1.5rem);
+  font-weight:300;font-style:italic;
+  color:rgba(255,255,255,0.75);
+  line-height:1.6;
+  margin-bottom:2.5rem;
+}
+.ceo-quote strong{color:var(--white);font-style:normal;font-weight:600;}
+
+.ceo-name-block{margin-bottom:2rem;}
+.ceo-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  letter-spacing:0.05em;color:var(--white);
+  line-height:1;
+}
+.ceo-name span{color:var(--orange);}
+.ceo-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);margin-top:0.4rem;display:flex;align-items:center;gap:0.6rem;
+}
+.ceo-title::before{content:'';width:20px;height:1px;background:var(--orange);}
+
+.ceo-bio{
+  font-size:0.95rem;font-weight:300;
+  color:rgba(255,255,255,0.45);line-height:1.75;
+  margin-bottom:2rem;
+  border-left:1px solid rgba(244,112,10,0.3);
+  padding-left:1.2rem;
+}
+
+.ceo-skills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.5rem;}
+.skill-pill{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--white);background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:0.35rem 0.9rem;border-radius:100px;
+  transition:background .2s,border-color .2s,color .2s;
+  cursor:none;
+}
+.skill-pill:hover{background:rgba(244,112,10,0.15);border-color:var(--orange);color:var(--orange);}
+
+/* ── WHY / STATS ── */
+#stats{
+  padding:5rem 6%;
+  background:var(--orange);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;position:relative;overflow:hidden;
+}
+#stats::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.stat-box{
+  padding:3rem 2rem;text-align:center;
+  position:relative;z-index:1;
+  border-right:1px solid rgba(255,255,255,0.15);
+}
+.stat-box:last-child{border-right:none;}
+
+.stat-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,6vw,6rem);
+  color:var(--white);line-height:1;
+  letter-spacing:-0.02em;
+}
+.stat-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);margin-top:0.5rem;
+}
+
+/* ── PROCESS ── */
+#process{padding:7rem 6%;background:var(--black);}
+
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:4px;overflow:hidden;
+  margin-top:4rem;
+}
+
+.p-step{
+  background:var(--black2);
+  padding:2.5rem 2rem;position:relative;
+  transition:background .3s;cursor:none;
+}
+.p-step:hover{background:var(--black3);}
+
+.p-step-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;line-height:1;
+  color:rgba(255,255,255,0.04);
+  position:absolute;top:1rem;right:1rem;
+}
+
+.p-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,rgba(244,112,10,0.15),rgba(244,112,10,0.05));
+  border:1px solid rgba(244,112,10,0.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1.5rem;
+  transition:background .3s;
+}
+.p-step:hover .p-icon{background:var(--orange);}
+
+.p-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.1rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.6rem;
+}
+.p-desc{font-size:0.83rem;color:rgba(255,255,255,0.35);line-height:1.6;font-weight:300;}
+
+/* connector line between steps */
+.p-step::after{
+  content:'→';
+  position:absolute;top:50%;right:-0.6rem;
+  transform:translateY(-50%);
+  color:var(--orange);font-size:1rem;
+  z-index:2;
+}
+.p-step:last-child::after{display:none;}
+
+/* ── CONTACT ── */
+#contact{
+  padding:7rem 6%;
+  background:var(--black2);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:start;
+  position:relative;overflow:hidden;
+}
+
+.contact-big{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(6rem,14vw,14rem);
+  color:rgba(255,255,255,0.02);
+  bottom:-1rem;left:-1rem;
+  letter-spacing:-0.04em;pointer-events:none;
+}
+
+.contact-left{position:relative;z-index:1;}
+.contact-right{position:relative;z-index:1;}
+
+.c-details{margin-top:2.5rem;display:flex;flex-direction:column;gap:0;}
+
+.c-item{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.4rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.c-item:last-child{border-bottom:none;}
+
+.c-icon-wrap{
+  width:40px;height:40px;min-width:40px;
+  background:rgba(244,112,10,0.1);
+  border:1px solid rgba(244,112,10,0.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--orange);
+  transition:background .2s;
+}
+.c-item:hover .c-icon-wrap{background:var(--orange);}
+
+.c-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.2rem;
+}
+.c-val{font-size:0.95rem;font-weight:400;color:var(--white);}
+
+/* form */
+.contact-form{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:4px;padding:2.5rem;
+}
+
+.form-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:0.05em;color:var(--white);
+  margin-bottom:0.4rem;
+}
+.form-sub{font-size:0.83rem;color:var(--muted);margin-bottom:2rem;font-weight:300;}
+
+.fg{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;}
+.fg label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+}
+.fg input,.fg textarea,.fg select{
+  font-family:'Barlow',sans-serif;font-size:0.9rem;
+  padding:0.8rem 1rem;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:3px;color:var(--white);outline:none;width:100%;
+  transition:border-color .2s,background .2s;
+  -webkit-appearance:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  border-color:var(--orange);
+  background:rgba(244,112,10,0.05);
+}
+.fg textarea{resize:vertical;min-height:100px;}
+.fg select option{background:#1a1a1a;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:3rem 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;
+}
+
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;letter-spacing:0.08em;
+  color:var(--white);text-decoration:none;
+}
+.footer-logo span{color:var(--orange);}
+.footer-logo small{display:block;font-family:'Barlow',sans-serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:300;}
+
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);text-decoration:none;transition:color .2s;
+}
+.footer-links a:hover{color:var(--orange);}
+
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.2);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .srv-card.featured{grid-column:1/3;grid-row:auto;min-height:280px;}
+  #stats{grid-template-columns:repeat(2,1fr);}
+  .stat-box:nth-child(2){border-right:none;}
+  .ceo-inner{grid-template-columns:1fr;}
+  .ceo-photo{max-width:320px;}
+  #contact{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:repeat(2,1fr);}
+  .p-step::after{display:none;}
+  .s-header{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  nav{padding:0 5%;}
+  .nav-links{display:none;}
+  .hero-h1{font-size:clamp(4rem,18vw,7rem);}
+  #stats{grid-template-columns:1fr 1fr;}
+  .stat-box:nth-child(2){border-right:none;}
+  .stat-box:nth-child(4){border-right:none;}
+  .form-row{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .srv-card.featured{grid-column:1;}
+  footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">A</div>
+    <div class="logo-text">
+      ATLAS<span>.</span>
+      <span class="logo-sub">Print & Design</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ceo">Studio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Demander un Devis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow"></div>
+  <div class="hero-bg-text">PRINT</div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">Atlas Print & Design — Maroc</div>
+    <h1 class="hero-h1">
+      <span class="o-stroke">ATLAS</span><br>
+      <span class="o-fill">PRINT</span><br>
+      DESIGN
+    </h1>
+    <div class="hero-row">
+      <p class="hero-desc">
+        Design graphique & impression professionnelle.<br>
+        Flyers, cartes de visite, bannières, identité visuelle —<br>
+        <strong style="color:white;font-weight:600;">qualité pro, livrée vite.</strong>
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-fill">
+          Démarrer mon projet
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a href="#services" class="btn-outline">Voir nos services</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Flyers <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Cartes Visite <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Banderoles <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Logo & Branding <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Social Media <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Packaging <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Tee-shirts <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Bâches Véhicule <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Menus & Brochures <span class="ticker-dot">◆</span></span>
+      <!-- duplicate for infinite -->
+      <span class="ticker-item">Flyers <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Cartes Visite <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Banderoles <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Logo & Branding <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Social Media <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Packaging <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Tee-shirts <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Bâches Véhicule <span class="ticker-dot">◆</span></span>
+      <span class="ticker-item">Menus & Brochures <span class="ticker-dot">◆</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-header reveal">
+    <div>
+      <div class="section-label">Ce qu'on fait</div>
+      <h2 class="section-title">NOS<br>SERVICES</h2>
+    </div>
+    <p class="s-desc">Du brief à la livraison — impression et design traités avec une exigence absolue pour chaque client.</p>
+  </div>
+
+  <div class="services-grid reveal">
+    <!-- featured -->
+    <div class="srv-card featured">
+      <div class="srv-big-num">01</div>
+      <div class="srv-icon">✏️</div>
+      <div class="srv-featured-name">DESIGN<br>GRAPHIQUE</div>
+      <p class="srv-desc">Votre identité visuelle, c'est votre première impression. On crée des logos, des chartes graphiques et des visuels qui marquent les esprits — et qui restent.</p>
+      <div class="srv-tags">
+        <span class="srv-tag">Logo</span>
+        <span class="srv-tag">Branding</span>
+        <span class="srv-tag">Identité Visuelle</span>
+        <span class="srv-tag">Social Media</span>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-big-num">02</div>
+      <div class="srv-icon">🖼️</div>
+      <div class="srv-name">Grand Format</div>
+      <p class="srv-desc">Banderoles, vinyle, covering véhicule. Couleurs vives, résistance garantie.</p>
+      <div class="srv-tags">
+        <span class="srv-tag">Bâches</span>
+        <span class="srv-tag">Vinyle</span>
+        <span class="srv-tag">Covering</span>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-big-num">03</div>
+      <div class="srv-icon">📄</div>
+      <div class="srv-name">Impression</div>
+      <p class="srv-desc">Flyers, brochures, menus, cartes de visite. Finitions nettes, couleurs précises.</p>
+      <div class="srv-tags">
+        <span class="srv-tag">Flyers</span>
+        <span class="srv-tag">Cartes</span>
+        <span class="srv-tag">Menus</span>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-big-num">04</div>
+      <div class="srv-icon">🎁</div>
+      <div class="srv-name">Goodies & Cadeaux</div>
+      <p class="srv-desc">Tee-shirts, mugs, cadeaux d'entreprise. Votre marque sur tout ce qui se voit.</p>
+      <div class="srv-tags">
+        <span class="srv-tag">T-shirts</span>
+        <span class="srv-tag">Mugs</span>
+        <span class="srv-tag">Corporate</span>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-big-num">05</div>
+      <div class="srv-icon">📱</div>
+      <div class="srv-name">Contenu Digital</div>
+      <p class="srv-desc">Posts Instagram, stories, bannières web. Présence en ligne soignée et cohérente.</p>
+      <div class="srv-tags">
+        <span class="srv-tag">Instagram</span>
+        <span class="srv-tag">Facebook</span>
+        <span class="srv-tag">Web</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-box reveal">
+    <div class="stat-big">500+</div>
+    <div class="stat-label">Projets réalisés</div>
+  </div>
+  <div class="stat-box reveal">
+    <div class="stat-big">48H</div>
+    <div class="stat-label">Délai express</div>
+  </div>
+  <div class="stat-box reveal">
+    <div class="stat-big">98%</div>
+    <div class="stat-label">Clients satisfaits</div>
+  </div>
+  <div class="stat-box reveal">
+    <div class="stat-big">∞</div>
+    <div class="stat-label">Créativité sans limite</div>
+  </div>
+</div>
+
+<!-- CEO -->
+<section id="ceo">
+  <div class="ceo-bg">ATLAS</div>
+
+  <div class="ceo-inner">
+    <!-- photo -->
+    <div class="ceo-photo-wrap reveal">
+      <div class="ceo-orange-line"></div>
+      <div class="ceo-photo">
+        <div class="ceo-avatar">
+          <!-- stylized geometric person -->
+          <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="65" r="38" fill="#1a1a1a" stroke="rgba(244,112,10,0.3)" stroke-width="1"/>
+            <circle cx="100" cy="65" r="28" fill="#222"/>
+            <path d="M30 280 C30 180 170 180 170 280" fill="#1a1a1a" stroke="rgba(244,112,10,0.2)" stroke-width="1"/>
+            <circle cx="100" cy="65" r="18" fill="rgba(244,112,10,0.15)"/>
+            <!-- suit lapels -->
+            <path d="M70 145 L100 120 L130 145 L140 280 L60 280Z" fill="#1f1f1f" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <path d="M100 120 L85 160 L100 175 L115 160Z" fill="rgba(244,112,10,0.2)"/>
+          </svg>
+        </div>
+        <!-- orange accent lines -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange);"></div>
+      </div>
+      <div class="ceo-photo-badge">
+        FONDATEUR<br>&amp; DIRECTEUR<br>CRÉATIF
+      </div>
+    </div>
+
+    <!-- text -->
+    <div class="ceo-text reveal">
+      <span class="ceo-quote-mark">"</span>
+      <p class="ceo-quote">
+        Chaque projet qu'on touche doit <strong>sortir du lot.</strong><br>
+        On ne livre pas juste de l'impression — on livre une <strong>identité</strong>.
+      </p>
+
+      <div class="ceo-name-block">
+        <div class="ceo-name">ATLAS<span>PRINTS</span></div>
+        <div class="ceo-title">Fondateur · Atlas Print & Design · Maroc</div>
+      </div>
+
+      <p class="ceo-bio">
+        Passionné par le design et l'impression depuis le début, Atlasprints a bâti son studio autour d'une conviction simple : la qualité visuelle n'est pas un luxe, c'est une nécessité. Chaque client, grand ou petit, mérite un rendu professionnel qui fait la différence. Du logo au grand format, de la carte de visite au covering complet — tout est traité avec la même exigence.
+      </p>
+
+      <div class="ceo-skills">
+        <span class="skill-pill">Graphic Design</span>
+        <span class="skill-pill">Impression Grand Format</span>
+        <span class="skill-pill">Identité Visuelle</span>
+        <span class="skill-pill">Direction Créative</span>
+        <span class="skill-pill">Social Media Design</span>
+        <span class="skill-pill">Print & Finition</span>
+      </div>
+
+      <a href="#contact" class="btn-fill">Travailler avec nous →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+    <div class="section-label" style="justify-content:center;">Comment ça marche</div>
+    <h2 class="section-title">4 ÉTAPES,<br>1 RÉSULTAT</h2>
+  </div>
+
+  <div class="process-grid reveal">
+    <div class="p-step">
+      <div class="p-step-num">01</div>
+      <div class="p-icon">💬</div>
+      <div class="p-title">Brief & Contact</div>
+      <p class="p-desc">WhatsApp, email ou formulaire — partagez votre idée, on vous répond vite.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-step-num">02</div>
+      <div class="p-icon">💰</div>
+      <div class="p-title">Devis Rapide</div>
+      <p class="p-desc">Prix transparent, sans surprise. Devis envoyé en quelques heures.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-step-num">03</div>
+      <div class="p-icon">🎨</div>
+      <div class="p-title">Design & Validation</div>
+      <p class="p-desc">On crée vos visuels, vous validez. Modifications incluses jusqu'à satisfaction.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-step-num">04</div>
+      <div class="p-icon">🚀</div>
+      <div class="p-title">Impression & Livraison</div>
+      <p class="p-desc">Impression précise, livraison rapide ou retrait en studio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-big">GO</div>
+
+  <div class="contact-left reveal">
+    <div class="section-label">Nous contacter</div>
+    <h2 class="section-title">PARLONS<br>DE VOTRE<br>PROJET</h2>
+
+    <div class="c-details">
+      <div class="c-item">
+        <div class="c-icon-wrap">📍</div>
+        <div>
+          <div class="c-label">Studio</div>
+          <div class="c-val">Maroc</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">📱</div>
+        <div>
+          <div class="c-label">WhatsApp</div>
+          <div class="c-val">+212 6XX XXX XXX</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">✉️</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-val">contact@atlasprint.ma</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">📸</div>
+        <div>
+          <div class="c-label">Instagram</div>
+          <div class="c-val">@printsatlas</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">🕐</div>
+        <div>
+          <div class="c-label">Horaires</div>
+          <div class="c-val">Lun – Sam, 9h – 19h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right reveal">
+    <div class="contact-form">
+      <div class="form-title">DEVIS GRATUIT</div>
+      <p class="form-sub">Remplissez le formulaire — on vous répond sous 2h.</p>
+
+      <div class="form-row">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Mohammed"></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Alami"></div>
+      </div>
+      <div class="fg"><label>WhatsApp / Téléphone</label><input type="tel" placeholder="+212 6XX XXX XXX"></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="vous@exemple.com"></div>
+      <div class="fg">
+        <label>Service souhaité</label>
+        <select>
+          <option value="" disabled selected>Choisir un service…</option>
+          <option>Design graphique / Logo</option>
+          <option>Impression grand format</option>
+          <option>Flyers / Brochures / Cartes</option>
+          <option>Covering véhicule</option>
+          <option>Goodies & cadeaux</option>
+          <option>Contenu Social Media</option>
+          <option>Plusieurs services</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Votre projet</label>
+        <textarea placeholder="Décrivez votre projet, quantité, délai souhaité…"></textarea>
+      </div>
+      <button class="btn-fill" style="width:100%;justify-content:center;border-radius:3px;">
+        Envoyer la demande
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">
+    ATLAS<span>PRINT</span>
+    <small>Print & Design · Maroc</small>
+  </a>
+  <span class="footer-copy">© 2025 Atlas Print & Design. Tous droits réservés.</span>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#ceo">Studio</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/printsatlas" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a,button,.srv-card,.p-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='6px';cursor.style.height='6px';
+    ring.style.width='56px';ring.style.height='56px';
+    ring.style.borderColor='rgba(244,112,10,0.8)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='12px';cursor.style.height='12px';
+    ring.style.width='36px';ring.style.height='36px';
+    ring.style.borderColor='rgba(244,112,10,0.5)';
+  });
+});
+
+// Scroll reveal
+const revealEls=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+revealEls.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
